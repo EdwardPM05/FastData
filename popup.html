@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .header-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .header-text p {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    .country-section {
+      padding: 0 18px 12px;
+    }
+    .label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .country-select {
+      width: 100%;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      color: #1e293b;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4.427 7.427l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 7H4.604a.25.25 0 00-.177.427z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+      transition: border-color 0.15s;
+    }
+    .country-select:hover { border-color: #cbd5e1; }
+    .country-select:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+    .country-select option { background: #fff; color: #1e293b; }
+
+    .fill-section {
+      padding: 0 18px 12px;
+    }
+    .fill-btn {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .fill-btn:hover { filter: brightness(1.05); }
+    .fill-btn:active { transform: scale(0.98); }
+
+    .options-card {
+      margin: 0 18px 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .option-row:hover { background: #f8fafc; }
+    .option-row + .option-row { border-top: 1px solid #f1f5f9; }
+    .option-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .option-icon.purple { background: #ede9fe; color: #7c3aed; }
+    .option-icon.red { background: #fee2e2; color: #ef4444; }
+    .option-text { flex: 1; min-width: 0; }
+    .option-text .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .option-text .desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+
+    .arrow {
+      color: #cbd5e1;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      padding: 10px 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .footer svg {
+      width: 14px;
+      height: 14px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+    .footer p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img class="logo" src="logo.png" alt="FastData">
+    <div class="header-text">
+      <h1>FastData</h1>
+      <p>Rellena formularios mas rapido</p>
+    </div>
+  </div>
+
+  <div class="country-section">
+    <div class="label">Pais de origen</div>
+    <select class="country-select" id="country">
+      <option value="argentina">&#127462;&#127479; Argentina</option>
+      <option value="chile">&#127472;&#127466; Chile</option>
+      <option value="colombia">&#127464;&#127476; Colombia</option>
+      <option value="mexico">&#127474;&#127485; Mexico</option>
+      <option value="peru">&#127477;&#127466; Peru</option>
+      <option value="uruguay">&#127482;&#127479; Uruguay</option>
+      <option value="espana">&#127466;&#127480; Espana</option>
+      <option value="brasil">&#127463;&#127479; Brasil</option>
+      <option value="paraguay">&#127477;&#127462; Paraguay</option>
+      <option value="bolivia">&#127463;&#127476; Bolivia</option>
+    </select>
+  </div>
+
+  <div class="fill-section">
+    <button class="fill-btn" id="fill">&#9889; Rellenar campos</button>
+  </div>
+
+  <div class="options-card">
+    <div class="option-row" id="toggle-row">
+      <div class="option-icon purple">&#9678;</div>
+      <div class="option-text">
+        <div class="title">Boton flotante</div>
+        <div class="desc">Muestra u oculta el boton en la pagina</div>
+      </div>
+      <span class="arrow">&#8250;</span>
+    </div>
+    <div class="option-row" id="clear-row">
+      <div class="option-icon red">&#128465;</div>
+      <div class="option-text">
+        <div class="title">Limpiar campos</div>
+        <div class="desc">Borra todos los campos del formulario</div>
+      </div>
+      <span class="arrow">&#8250;</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 2.5-1.5 4.5-3 6-.5.5-1 1.5-1 2.5V19a1 1 0 01-1 1h-4a1 1 0 01-1-1v-.5c0-1-.5-2-1-2.5C8.5 13.5 7 11.5 7 9a7 7 0 015-7z"/><circle cx="12" cy="21" r="1"/></svg>
+    <p>Selecciona un pais y haz clic en Rellenar</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
